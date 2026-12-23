@@ -1,0 +1,289 @@
+/* The profile stays beside the working sheet on larger screens. */
+.layout {display:grid;grid-template-columns:304px minmax(0,1fr);align-items:start;gap:32px}
+.side {min-width:0;padding:16px}
+.profileTitle,.recordHead {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.profileTitle strong {font-size:18px;line-height:24px}
+.profileTitle span {font-size:13px;color:var(--muted)}
+.sidebody {margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.campus {margin-top:-12px}
+.extras,.records {border-top:1px solid var(--line);padding-top:12px}
+.extras summary {font-size:14px;color:var(--secondary);min-height:28px}
+.extras .field {margin:12px 0 8px}
+.records {display:grid;grid-template-columns:minmax(0,1fr)}
+.recordHead strong {font-size:16px}
+.recordToggle {display:none}
+.myList {min-width:0}
+.myCourse {
+  display:grid;grid-template-columns:var(--code) minmax(0,1fr) auto;
+  width:100%;min-width:0;gap:0 8px;align-items:baseline;text-align:left;
+  border-bottom:1px solid var(--line);padding:8px 0;min-height:56px;
+}
+.myCourse:last-child {border:0}
+.myCourse:hover {background:var(--page)}
+.recordTitle {font-size:14px;overflow-wrap:anywhere}
+.recordState {grid-column:2/-1;font-size:13px;color:var(--muted);font-weight:400}
+.myMark {font-size:14px;grid-row:1;grid-column:3;text-align:right}
+.records .outline {margin-top:12px;color:var(--blue)}
+.records>.meta {margin-top:8px}
+.result {min-width:0;scroll-margin-top:16px}
+.goalrow {min-height:64px;margin-bottom:16px}
+.goalmeta {color:var(--secondary);font-size:15px;line-height:20px;margin-top:4px}
+.schoolSwitch {padding:8px 12px;flex-shrink:0}
+
+/* Course entry, including the follow-up batches in the dialog */
+.intake {overflow:hidden}
+.intakeHead {padding:var(--panel-pad) var(--panel-pad) 0}
+.intakeHead span {font-size:13px;color:var(--blue);font-weight:500}
+.batch {gap:12px}
+.intake .batch {padding-top:8px}
+.batch>p {margin-bottom:4px}
+.batchControls {display:grid;gap:8px}
+.intake .batchControls {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.intake .batchControls .row {gap:16px}
+.batch .row {min-height:32px}
+.batch .row strong {font-size:14px;color:var(--ink)}
+.batch #batchmsg {color:var(--warning)}
+.batch #batchmsg:empty {display:none}
+.batch .field {grid-template-columns:minmax(0,1fr) minmax(200px,auto);align-items:center;gap:12px}
+.batch .select {justify-self:end;width:100%}
+.batch .picker {max-height:min(36dvh,384px)}
+.batchrow {
+  display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:8px;
+  min-height:64px;padding:8px 12px;overflow-wrap:anywhere;scroll-snap-align:start;
+}
+.batchrow b {font-weight:500}
+.optionCode small {margin:0;font-size:12px;line-height:16px}
+.batchrow>small {margin:0;color:var(--blue)}
+.checkBox {
+  width:16px;height:16px;border-radius:4px;display:grid;place-items:center;
+  background:var(--paper);border:1px solid #8391a5;
+}
+.batchrow:hover .checkBox {border-color:var(--blue)}
+.batchrow[aria-pressed=true] {background:var(--wash);color:var(--ink)}
+.batchrow[aria-pressed=true] code {color:var(--blue)}
+.batchrow[aria-pressed=true] .checkBox {background:var(--blue);border-color:var(--blue)}
+.batchrow[aria-pressed=true] .checkBox::before {
+  content:"";width:4px;height:8px;border:solid var(--paper);border-width:0 2px 2px 0;
+  transform:rotate(45deg);margin-bottom:2px;
+}
+.batchrow:disabled {background:var(--page)}
+.batchrow:disabled .checkBox {background:var(--inset);border-color:var(--line)}
+.intake .modalfoot {position:static;background:var(--paper)}
+.intake .picker {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+  max-height:258px;scroll-snap-type:y proximity;overflow-y:auto;
+}
+.intake .batchrow:nth-child(even) {border-left:1px solid var(--line)}
+.intake .batchrow:nth-child(2) {border-top:none}
+.intake .picker>:only-child {grid-column:1/-1}
+#batchchips {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#batchchips:empty {display:none}
+#batchchips .chip {display:grid;text-align:left;grid-template-columns:var(--code) minmax(0,1fr) auto;min-height:36px;padding:8px 12px}
+#batchchips .chip:focus-visible {outline-offset:-2px}
+#batchchips .chip code {color:inherit}
+.firstStep>.meta {margin-top:12px}
+
+/* Shared course columns keep codes stationary even when a name wraps. */
+.courselist,.directory,.audit {overflow:hidden}
+.coursetop {
+  width:100%;min-height:64px;display:flex;justify-content:flex-start;gap:12px;text-align:left;
+  padding:8px var(--panel-pad);color:var(--ink);
+}
+.course+.course,.directory>.coursetop+.coursetop {border-top:1px solid var(--line)}
+.coursetop:hover,.opened>.coursetop,.courseinner {background:var(--page)}
+.tile {width:24px;height:24px;display:grid;place-items:center;flex-shrink:0;color:var(--muted)}
+.coursebody {display:grid;gap:4px;flex:1;min-width:0}
+.ctitle {display:grid;grid-template-columns:var(--code) minmax(0,1fr) auto;align-items:baseline;gap:0 12px}
+.ctitle b {font-size:15px;line-height:20px;font-weight:500}
+.coursebody>:not(.ctitle) {margin-left:calc(var(--code) + 12px)}
+.checknote,.preflag,.floor {font-weight:400;color:var(--warning);font-size:13px;line-height:16px}
+.courseinner {
+  display:grid;gap:12px;padding:8px var(--panel-pad) 20px calc(var(--panel-pad) + 48px + var(--code));
+  color:var(--secondary);font-size:14px;overflow-wrap:anywhere;
+}
+.courseinner b {color:var(--ink)}
+.schedulehead,.electiveIntro {padding:12px var(--panel-pad);background:var(--page);border-bottom:1px solid var(--line)}
+.schedulehead {min-height:48px;font-size:15px;line-height:20px}
+.schedulehead:has(button) {padding-block:8px}
+.electiveIntro {display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line)}
+.electiveIntro p {font-size:14px;color:var(--secondary);line-height:20px;margin-top:4px}
+.electiveIntro button {flex-shrink:0}
+.schedule .badge {background:transparent;color:var(--secondary);padding-inline:0}
+.schedule :is(.badge.entry,.badge.path,.badge.choice,.badge.bridge,.badge.core) {color:var(--ink);font-weight:600}
+.schedule .course:is(.entry,.core,.path,.choice,.bridge) .tile {color:var(--blue)}
+.schedule .badge.predicted {background:var(--wash);color:var(--blue);padding-inline:8px}
+.schedule .badge.interest,.schedule .badge.listed {background:var(--success-bg);color:var(--success);padding-inline:8px}
+.schedule .badge.manual {background:var(--inset);padding-inline:8px}
+.continue {margin:16px 0}
+.continue button {flex-shrink:0}
+.reminders {padding:16px var(--panel-pad)}
+.reminders ul {padding-left:20px;line-height:1.6;font-size:14px}
+.backyear {margin-bottom:12px}
+
+/* Grade 12 requirements */
+.audit {margin-bottom:16px}
+.audit>summary {padding:16px var(--panel-pad);font-size:16px;font-weight:600}
+.audit>summary .meta {margin-left:auto}
+.audit>summary::after {margin-left:8px}
+.audit .review {padding:var(--panel-pad);border-radius:0;border:0;border-top:1px solid var(--line)}
+.audit .review>.row:first-child h3 {display:none}
+.audit .review>.row:first-child {float:right}
+.review>.muted {padding-top:4px;margin-bottom:16px}
+.figures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;clear:both}
+.figures div {padding:16px;border-radius:8px;background:var(--page);display:grid;gap:4px;align-content:start}
+.figures span {font-size:13px;color:var(--secondary)}
+.figures b {font-size:18px;overflow-wrap:anywhere}
+.reqtitle {margin:20px 0 8px}
+.req {padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.req .meta,.floor {display:block}
+.review p {margin-top:12px}
+.links {font-size:14px;margin-top:16px}
+
+/* Program comparison */
+.result>.muted {margin:4px 0 16px}
+.result>.field {max-width:320px;margin:16px 0}
+.resultsgrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.match {display:flex;flex-direction:column;padding:var(--panel-pad);min-width:0}
+.matchheader {min-height:44px;margin-bottom:12px}
+.matchheader .uniLogo {width:104px;height:44px;object-position:left center}
+.campusName {text-align:right;font-size:14px;line-height:20px;color:var(--secondary);font-weight:500}
+.match h3 {margin-bottom:4px}
+.match p,.connections {margin:16px 0}
+.connections {font-size:13px;color:var(--secondary)}
+.connections summary {font-weight:400;min-height:32px}
+.connections summary span:first-child {flex-shrink:0}
+.matchCodes {display:flex;flex-wrap:wrap;gap:4px 12px}
+.matchCodes code {font-size:13px}
+.connections>div {display:grid;grid-template-columns:var(--code) 1fr;gap:8px;margin-top:8px}
+.connections[open] .matchCodes {display:none}
+.matchfoot {margin-top:auto;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.matchfoot .meta {flex:1 1 120px;color:var(--secondary)}
+.matchfoot button {min-height:36px;padding:8px 12px}
+
+/* Course overview */
+.filters {padding:var(--panel-pad)}
+.filtersgrid {display:grid;grid-template-columns:1fr 1.6fr 1.2fr 1.6fr;gap:16px;margin:16px 0}
+.countrow {margin:20px 0 12px}
+.directory .coursetop {min-height:100px;padding-block:16px}
+.directory .tile {align-self:flex-start}
+.directory .badge {align-self:flex-start}
+.loadmore {margin-top:16px}
+.empty {text-align:center;padding:48px 20px}
+.empty p {color:var(--secondary);margin:8px 0 20px}
+
+@media (max-width:1140px) {
+  .layout {grid-template-columns:280px minmax(0,1fr);gap:24px}
+  .resultsgrid {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1080px) {
+  .filtersgrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .electiveIntro {flex-wrap:wrap;gap:4px}
+  .intake .picker {grid-template-columns:minmax(0,1fr)}
+  .intake .batchrow:nth-child(even) {border-left:none}
+  .intake .batchrow:nth-child(2) {border-top:1px solid var(--line)}
+  .goalrow h2 {font-size:22px;line-height:28px}
+  .schoolSwitch .uniLogo {width:96px;height:40px}
+}
+@media (max-width:920px) {
+  .layout {grid-template-columns:252px minmax(0,1fr);gap:16px}
+  .side {padding:12px}
+  .profileTitle span {font-size:12px}
+  .profileTitle strong {font-size:16px}
+  .figures {grid-template-columns:1fr;gap:8px}
+  .continue {flex-wrap:wrap}
+  .continue button {width:100%}
+  .audit .review>.row:first-child {float:none;justify-content:flex-end}
+  .schedule .coursetop {gap:8px}
+  .goalrow h2 {font-size:20px}
+  .schedule .ctitle {gap:4px 8px}
+  .schedule .coursebody>.preflag {margin-left:calc(var(--code) + 8px)}
+  .courseinner {padding-inline:var(--panel-pad)}
+}
+@media (max-width:850px) {
+  .goalrow {gap:8px;min-height:52px}
+  .goalmeta {font-size:14px}
+  .schoolSwitch {padding:4px 8px}
+  .schoolSwitch .uniLogo {width:80px;height:40px}
+  .schedule .coursetop,.directory .coursetop {
+    display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 8px;
+    align-items:start;padding:12px var(--panel-pad);
+  }
+  .tile {grid-row:1/3;height:20px}
+  .coursetop .coursebody {grid-column:2}
+  .coursetop .badge {grid-row:2;grid-column:2;justify-self:start;margin-left:calc(var(--code) + 8px)}
+  .schedule .coursetop::after {grid-column:3;grid-row:1/3;align-self:center}
+  .ctitle {gap:4px 8px;grid-template-columns:var(--code) minmax(0,1fr)}
+  .ctitle small {grid-column:2}
+  .coursebody>:not(.ctitle) {margin-left:calc(var(--code) + 8px)}
+  .audit>summary {flex-wrap:wrap;font-size:15px}
+}
+@media (max-width:710px) {
+  .layout {grid-template-columns:minmax(0,1fr);gap:20px}
+  .side {padding:12px var(--panel-pad)}
+  .sidebody {grid-template-columns:minmax(112px,2fr) minmax(0,3fr);gap:12px;margin-top:12px}
+  .sidebody>* {grid-column:1/-1}
+  .sidebody>.field:first-child:has(+.field),.sidebody>.field:nth-child(2) {grid-column:auto}
+  .campus {margin-top:-8px}
+  .records,.extras {padding-top:8px}
+  .recordHead>strong,.records>.meta,.records:has(.recordToggle[aria-expanded=false]) .myList {display:none}
+  .recordToggle {display:inline-flex;min-height:40px;gap:4px}
+  .recordToggle::after {margin-left:8px}
+  .records {grid-template-columns:1fr auto;gap:0 12px;align-items:center}
+  .records .outline {grid-area:1/2;width:auto;margin:0;min-height:40px;padding:8px 12px}
+  .records .myList {grid-column:1/-1}
+  .extras summary {min-height:32px}
+  .goalrow {margin-bottom:12px}
+  .goalmeta {font-size:13px}
+  .result>.field {max-width:none}
+  .batch .field {grid-template-columns:minmax(0,1fr);gap:4px}
+  .intake .batchControls {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .intake .batchControls .field {display:flex;align-items:center;justify-content:space-between}
+  .intake .batchControls .select {max-width:64%}
+  .batch .picker {max-height:194px}
+  .intake .picker {max-height:194px}
+  .intake .modalfoot {gap:8px}
+  .intake .modalfoot button {font-size:14px;padding-inline:12px}
+  .batchrow {padding-inline:8px}
+  .electiveIntro {padding-bottom:8px}
+  .audit>summary {gap:4px 8px}
+  .audit>summary .meta {order:2;width:100%}
+  .audit>summary::after {margin-left:auto}
+  .row {flex-wrap:wrap}
+  .goalrow {flex-wrap:nowrap}
+  .matchheader {flex-wrap:nowrap}
+  .req {gap:8px;flex-wrap:wrap}
+  .matchfoot button {min-height:44px}
+  .connections summary {min-height:40px}
+  .filtersgrid {gap:12px}
+  .bottomlinks {gap:8px}
+}
+@media (max-width:480px) {
+  .schedule .coursetop,.directory .coursetop {padding-inline:12px;grid-template-columns:20px minmax(0,1fr) auto}
+  .ctitle {grid-template-columns:var(--code) minmax(0,1fr)}
+  .ctitle b {font-size:14px}
+  .directory .coursetop {grid-template-columns:20px minmax(0,1fr);row-gap:8px}
+  .directory .coursebody>.reason,.directory .coursebody>.meta,.directory .badge {margin-left:0}
+  .connections summary {align-items:flex-start}
+  .connections summary::after {align-self:center}
+  .connections .matchCodes {gap:4px 8px}
+  .filtersgrid select,.sidebody select {padding-inline:8px 4px}
+}
+@media (max-width:370px) {
+  .intake .batchrow {min-height:80px}
+  .intake .picker {max-height:242px}
+  .sidebody {grid-template-columns:104px minmax(0,1fr);gap:8px}
+  .sidebody select {padding-left:4px}
+  .intakeHead {gap:4px}
+  .intakeHead h3 {font-size:16px}
+  .intake .modalfoot button {font-size:13px;padding-inline:8px}
+  .intake .search input {padding-inline:8px;font-size:15px}
+  .intake .batchControls .field {display:grid}
+  .intake .batchControls .select {max-width:none}
+  .records {gap:8px}
+  .recordToggle,.records .outline,.recordHead .textbtn {font-size:13px}
+  .records .outline {padding-inline:8px}
+  .goalrow h2 {font-size:18px;line-height:24px}
+  .schoolSwitch .uniLogo {width:72px}
+}
+
+
